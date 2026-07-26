@@ -6,7 +6,7 @@ function Book(title, author, numOfPages, bookRead, id) {
   this.title = title;
   this.author = author;
   this.numOfPages = numOfPages;
-  this.bookRead = bookRead ? "read" : "not read yet";
+  this.bookRead = bookRead ? "Read" : "Not read yet";
   this.id = id;
 
   this.info = function () {
@@ -35,10 +35,11 @@ function alertMessage() {
 
 button.addEventListener("click", alertMessage);
 
-// Styling cards
+// Styling cards parent container
 cards.style.display = "grid";
-cards.style.gridTemplateColumns = "repeat(3, auto)";
+cards.style.gridTemplateColumns = "repeat(auto-fit, 15em)";
 cards.style.gap = "100px";
+cards.style.margin = "0px 30px 0px 30px";
 
 // book here is the index not the actual Book object
 for (const book of myLibrary) {
@@ -46,29 +47,85 @@ for (const book of myLibrary) {
 
   // Creating elements
   const newCard = document.createElement("div");
-  const title = document.createElement("p");
+  const title = document.createElement("h1");
   const author = document.createElement("p");
   const numOfPages = document.createElement("p");
   const bookRead = document.createElement("p");
 
+  const paragraphElements = document.querySelectorAll("p");
+
   // Styling card
-  newCard.style.background = "yellow";
-  newCard.style.border = "2px dashed black";
   newCard.style.padding = "20px";
   newCard.style.display = "grid";
   newCard.style.gap = "0.5rem";
+  newCard.style.borderRadius = "3%";
+  newCard.style.boxShadow = "0px 4px 8px rgb(210, 210, 210)";
+  newCard.style.backgroundColor = "hsl(40, 100%, 50%)";
 
-  // Setting textcontent
-  title.textContent = `Title: ${book.title}`;
-  author.textContent = `Author: ${book.author}`;
-  numOfPages.textContent = `Number of pages: ${book.numOfPages}`;
-  bookRead.textContent = `Status: ${book.bookRead}`;
+  // Creating img elements for icons
+  const authorIcon = document.createElement("img");
+  const numOfPagesIcon = document.createElement("img");
+  const bookReadIcon = document.createElement("img");
+
+  authorIcon.src = "assets/account-edit.svg";
+  numOfPagesIcon.src = "assets/book-open-page-variant-outline.svg";
+  bookReadIcon.src = "assets/read.svg";
+
+  authorIcon.classList.add("card-icon");
+  numOfPagesIcon.classList.add("card-icon");
+  bookReadIcon.classList.add("card-icon");
+
+  authorIcon.style.width = "22px";
+  authorIcon.style.height = "22px";
+  numOfPagesIcon.style.width = "22px";
+  numOfPagesIcon.style.height = "22px";
+  bookReadIcon.style.width = "22px";
+  bookReadIcon.style.height = "22px";
+
+  author.appendChild(authorIcon);
+  numOfPages.appendChild(numOfPagesIcon);
+  bookRead.appendChild(bookReadIcon);
 
   // Appending children to the card
-  newCard.appendChild(title);
-  newCard.appendChild(author);
-  newCard.appendChild(numOfPages);
-  newCard.appendChild(bookRead);
+  newCard.append(title);
+  newCard.append(author);
+  newCard.append(numOfPages);
+  newCard.append(bookRead);
+
+  // Setting textcontent
+  title.append(`${book.title}`);
+  author.append(`By ${book.author}`);
+  numOfPages.append(`${book.numOfPages} pages`);
+  bookRead.append(`${book.bookRead}`);
+
+  // Styling children elements
+  title.style.display = "flex";
+  title.style.justifyContent = "center";
+  title.style.marginBottom = "15px";
+
+  author.style.display = "flex";
+  author.style.justifyContent = "center";
+  author.style.alignItems = "center";
+  author.style.gap = "10px";
+  author.style.border = "2px solid white";
+  author.style.padding = "7px";
+  author.style.borderRadius = "20px";
+
+  numOfPages.style.display = "flex";
+  numOfPages.style.justifyContent = "center";
+  numOfPages.style.alignItems = "center";
+  numOfPages.style.gap = "10px";
+  numOfPages.style.border = "2px solid white";
+  numOfPages.style.padding = "7px";
+  numOfPages.style.borderRadius = "20px";
+
+  bookRead.style.display = "flex";
+  bookRead.style.justifyContent = "center";
+  bookRead.style.alignItems = "center";
+  bookRead.style.gap = "10px";
+  bookRead.style.border = "2px solid white";
+  bookRead.style.padding = "7px";
+  bookRead.style.borderRadius = "20px";
 
   // Appending card to cards
   cards.appendChild(newCard);
