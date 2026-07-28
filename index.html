@@ -7,7 +7,53 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <button style="margin-bottom: 10px">Click me!</button>
+    <div class="add-book-div">
+      <button
+        command="show-modal"
+        class="add-book"
+        commandfor="add-new-book-dialog"
+      >
+        <img src="assets/plus-thick.svg" style="width: 17px; height: 17px" />
+        New Book
+      </button>
+    </div>
+
+    <dialog id="add-new-book-dialog">
+      <form>
+        <div>
+          <label for="title">Title: </label>
+          <input id="title" type="text" name="title_of_book" />
+        </div>
+        <div>
+          <label for="author">Author: </label>
+          <input id="author" type="text" name="author_of_book" />
+        </div>
+        <div>
+          <label for="numOfPages">Title: </label>
+          <input
+            id="numOfPages"
+            type="number"
+            inputmode="numeric"
+            name="number_of_pages_of_book"
+          />
+        </div>
+        <div>
+          <label for="read">Have you read this book? </label>
+          <input id="title" type="text" name="title_of_book" />
+        </div>
+      </form>
+      <button commandfor="add-new-book-dialog" command="close">Close</button>
+    </dialog>
+
+    <h1 class="library-heading">Library</h1>
     <div class="cards"></div>
+
+    <!-- Modal dialogs using invoker commands from mdn - https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog  -->
+    <!-- <button command="show-modal" commandfor="my-dialog">Open dialog</button>
+
+    <dialog id="my-dialog">
+      <p>This dialog was opened using an invoker command.</p>
+      <button commandfor="my-dialog" command="close">Close</button>
+    </dialog> -->
   </body>
 </html>

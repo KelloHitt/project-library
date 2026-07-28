@@ -28,18 +28,32 @@ addBookToLibrary("1984", "George Orwell", 328, false);
 const cards = document.querySelector(".cards");
 const body = document.querySelector("body");
 
-const button = document.querySelector("button");
+const button = document.querySelector(".add-book");
+
 function alertMessage() {
   alert("You have clicked the button!!!");
 }
 
-button.addEventListener("click", alertMessage);
+function addNewBook() {}
+
+// button.addEventListener("click", alertMessage);
 
 // Styling cards parent container
 cards.style.display = "grid";
 cards.style.gridTemplateColumns = "repeat(auto-fit, 15em)";
 cards.style.gap = "100px";
-cards.style.margin = "0px 30px 0px 30px";
+cards.style.margin = "0px 150px 0px 150px";
+cards.style.border = "4px solid red";
+cards.style.padding = "15px";
+
+cards.style.background =
+  "url(https://www.transparenttextures.com/patterns/fresh-snow.png)";
+/* Boilerplate Code: */
+cards.style.backgroundRepeat = "no-repeat"; /* Prevents tiling */
+cards.style.backgroundPosition = "center"; /* Keeps the focus centered */
+cards.style.backgroundSize = "cover"; /* Scales perfectly without distortion */
+cards.style.backgroundAttachment =
+  "fixed"; /* Optional: Creates a parallax effect */
 
 // book here is the index not the actual Book object
 for (const book of myLibrary) {
@@ -60,7 +74,7 @@ for (const book of myLibrary) {
   newCard.style.gap = "0.5rem";
   newCard.style.borderRadius = "3%";
   newCard.style.boxShadow = "0px 4px 8px rgb(210, 210, 210)";
-  newCard.style.backgroundColor = "hsl(40, 100%, 50%)";
+  newCard.style.backgroundColor = "hsl(40, 100%, 50%)"; // #ffaa00
 
   // Creating img elements for icons
   const authorIcon = document.createElement("img");
@@ -110,6 +124,8 @@ for (const book of myLibrary) {
   author.style.border = "2px solid white";
   author.style.padding = "7px";
   author.style.borderRadius = "20px";
+  author.style.background = "white";
+  author.style.color = " hsl(40, 100%, 50%)";
 
   numOfPages.style.display = "flex";
   numOfPages.style.justifyContent = "center";
@@ -118,6 +134,8 @@ for (const book of myLibrary) {
   numOfPages.style.border = "2px solid white";
   numOfPages.style.padding = "7px";
   numOfPages.style.borderRadius = "20px";
+  numOfPages.style.background = "white";
+  numOfPages.style.color = " hsl(40, 100%, 50%)";
 
   bookRead.style.display = "flex";
   bookRead.style.justifyContent = "center";
@@ -126,6 +144,8 @@ for (const book of myLibrary) {
   bookRead.style.border = "2px solid white";
   bookRead.style.padding = "7px";
   bookRead.style.borderRadius = "20px";
+  bookRead.style.background = "white";
+  bookRead.style.color = " hsl(40, 100%, 50%)";
 
   // Appending card to cards
   cards.appendChild(newCard);
