@@ -8,7 +8,7 @@ body {
   background-color: #ffaa00;
   background-image: url("https://www.transparenttextures.com/patterns/subtle-grey.png");
   /* This is mostly intended for prototyping; please download the pattern and re-host for production environments. Thank you! */
-  border: 10px dashed blue;
+  /* border: 10px dashed blue; */
 }
 
 .cards {
@@ -25,7 +25,7 @@ input:focus {
 }
 
 .library-heading {
-  border: 4px solid red;
+  /* border: 4px solid red; */
   display: flex;
   justify-content: center;
   font-size: 3rem;

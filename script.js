@@ -74,9 +74,9 @@ cards.style.gridTemplateColumns = "repeat(auto-fit, 15em)";
   overflow-y: auto;
   
 */
-cards.style.gridAutoRows = "250px";
+cards.style.gridAutoRows = "255px";
 cards.style.overflowY = "auto";
-cards.style.maxHeight = "calc((250px * 2) + 40px)";
+cards.style.maxHeight = "calc((255px * 2) + 40px)";
 cards.style.gap = "40px";
 cards.style.margin = "0px 150px 0px 150px";
 // cards.style.border = "4px solid red";
@@ -102,6 +102,7 @@ function addNewBook() {
     const author = document.createElement("p");
     const numOfPages = document.createElement("p");
     const bookRead = document.createElement("p");
+    const divForDeleteButton = document.createElement("div");
 
     const paragraphElements = document.querySelectorAll("p");
 
@@ -117,14 +118,17 @@ function addNewBook() {
     const authorIcon = document.createElement("img");
     const numOfPagesIcon = document.createElement("img");
     const bookReadIcon = document.createElement("img");
+    const deleteIcon = document.createElement("img");
 
     authorIcon.src = "assets/account-edit.svg";
     numOfPagesIcon.src = "assets/book-open-page-variant-outline.svg";
     bookReadIcon.src = "assets/read.svg";
+    deleteIcon.src = "assets/delete-icon.svg";
 
     authorIcon.classList.add("card-icon");
     numOfPagesIcon.classList.add("card-icon");
     bookReadIcon.classList.add("card-icon");
+    deleteIcon.classList.add("card-icon");
 
     authorIcon.style.width = "22px";
     authorIcon.style.height = "22px";
@@ -132,16 +136,26 @@ function addNewBook() {
     numOfPagesIcon.style.height = "22px";
     bookReadIcon.style.width = "22px";
     bookReadIcon.style.height = "22px";
+    deleteIcon.style.height = "23px";
+    deleteIcon.style.width = "23px";
 
     author.appendChild(authorIcon);
     numOfPages.appendChild(numOfPagesIcon);
     bookRead.appendChild(bookReadIcon);
+    divForDeleteButton.appendChild(deleteIcon);
+    // divForDeleteButton.style.border = "2px dashed white";
+    divForDeleteButton.style.marginTop = "3px";
+    divForDeleteButton.style.marginBottom = "15px";
+    divForDeleteButton.style.display = "flex";
+    divForDeleteButton.style.justifyContent = "center";
 
     // Appending children to the card
     newCard.append(title);
     newCard.append(author);
     newCard.append(numOfPages);
     newCard.append(bookRead);
+    newCard.append(divForDeleteButton);
+    newCard.style.border = "4px solid white";
 
     // Setting textcontent
     title.append(`${book.title}`);
