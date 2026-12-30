@@ -1,6 +1,9 @@
 // Array of Book objects
 const myLibrary = [];
 
+// Array of Book objects to add
+let booksToAdd = [];
+
 // Creating a Book constructor
 function Book(title, author, numOfPages, bookRead, id) {
   this.title = title;
@@ -20,10 +23,23 @@ function addBookToLibrary(title, author, numOfPages, bookRead) {
   const newBookId = crypto.randomUUID();
   const newBook = new Book(title, author, numOfPages, bookRead, newBookId);
   myLibrary.push(newBook);
+  booksToAdd.push(newBook);
 }
 
 addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 310, true);
 addBookToLibrary("1984", "George Orwell", 328, false);
+addBookToLibrary("cool", "Cool Person", 328, true);
+addBookToLibrary("cool 2", "Cool Person", 328, false);
+addBookToLibrary("cool 3", "Cool Person", 328, false);
+addBookToLibrary("cool 4", "Cool Person", 328, false);
+addBookToLibrary("cool 5", "Cool Person", 328, false);
+addBookToLibrary("cool 6", "Cool Person", 328, false);
+addBookToLibrary("cool 7", "Cool Person", 328, false);
+addBookToLibrary("cool 8", "Cool Person", 328, false);
+addBookToLibrary("cool 9", "Cool Person", 328, false);
+addBookToLibrary("cool 2", "Cool Person", 328, false);
+addBookToLibrary("cool 2", "Cool Person", 328, false);
+addBookToLibrary("The Mocking Jay", "Cool Person", 328, false);
 
 const cards = document.querySelector(".cards");
 const body = document.querySelector("body");
@@ -34,16 +50,36 @@ function alertMessage() {
   alert("You have clicked the button!!!");
 }
 
-function addNewBook() {}
-
 // button.addEventListener("click", alertMessage);
 
 // Styling cards parent container
 cards.style.display = "grid";
 cards.style.gridTemplateColumns = "repeat(auto-fit, 15em)";
-cards.style.gap = "100px";
+// How to ensure that the cards only ever grow up to 2 rows and then scrolls itself
+/* 
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  Adjust columns as needed 
+  
+  /* 1. Define a consistent height for every row 
+  grid-auto-rows: 150px; 
+  gap: 16px;
+
+  /* 2. Cap the height at: (2 * row height) + (1 * gap) 
+  /* 150px + 150px + 16px = 316px 
+  max-height: calc((150px * 2) + 16px);
+
+  /* 3. Enable vertical scrolling once content exceeds 2 rows 
+  overflow-y: auto;
+  
+*/
+cards.style.gridAutoRows = "250px";
+cards.style.overflowY = "auto";
+cards.style.maxHeight = "calc((250px * 2) + 40px)";
+cards.style.gap = "40px";
 cards.style.margin = "0px 150px 0px 150px";
-cards.style.border = "4px solid red";
+// cards.style.border = "4px solid red";
 cards.style.padding = "15px";
 
 cards.style.background =
@@ -55,103 +91,141 @@ cards.style.backgroundSize = "cover"; /* Scales perfectly without distortion */
 cards.style.backgroundAttachment =
   "fixed"; /* Optional: Creates a parallax effect */
 
-// book here is the index not the actual Book object
-for (const book of myLibrary) {
-  console.log(book.info());
+function addNewBook() {
+  // book here is the index not the actual Book object
+  for (const book of booksToAdd) {
+    console.log(book.info());
 
-  // Creating elements
-  const newCard = document.createElement("div");
-  const title = document.createElement("h1");
-  const author = document.createElement("p");
-  const numOfPages = document.createElement("p");
-  const bookRead = document.createElement("p");
+    // Creating elements
+    const newCard = document.createElement("div");
+    const title = document.createElement("h2");
+    const author = document.createElement("p");
+    const numOfPages = document.createElement("p");
+    const bookRead = document.createElement("p");
 
-  const paragraphElements = document.querySelectorAll("p");
+    const paragraphElements = document.querySelectorAll("p");
 
-  // Styling card
-  newCard.style.padding = "20px";
-  newCard.style.display = "grid";
-  newCard.style.gap = "0.5rem";
-  newCard.style.borderRadius = "3%";
-  newCard.style.boxShadow = "0px 4px 8px rgb(210, 210, 210)";
-  newCard.style.backgroundColor = "hsl(40, 100%, 50%)"; // #ffaa00
+    // Styling card
+    newCard.style.padding = "20px";
+    newCard.style.display = "grid";
+    newCard.style.gap = "0.5rem";
+    newCard.style.borderRadius = "3%";
+    newCard.style.boxShadow = "0px 4px 8px rgb(210, 210, 210)";
+    newCard.style.backgroundColor = "hsl(40, 100%, 50%)"; // #ffaa00
 
-  // Creating img elements for icons
-  const authorIcon = document.createElement("img");
-  const numOfPagesIcon = document.createElement("img");
-  const bookReadIcon = document.createElement("img");
+    // Creating img elements for icons
+    const authorIcon = document.createElement("img");
+    const numOfPagesIcon = document.createElement("img");
+    const bookReadIcon = document.createElement("img");
 
-  authorIcon.src = "assets/account-edit.svg";
-  numOfPagesIcon.src = "assets/book-open-page-variant-outline.svg";
-  bookReadIcon.src = "assets/read.svg";
+    authorIcon.src = "assets/account-edit.svg";
+    numOfPagesIcon.src = "assets/book-open-page-variant-outline.svg";
+    bookReadIcon.src = "assets/read.svg";
 
-  authorIcon.classList.add("card-icon");
-  numOfPagesIcon.classList.add("card-icon");
-  bookReadIcon.classList.add("card-icon");
+    authorIcon.classList.add("card-icon");
+    numOfPagesIcon.classList.add("card-icon");
+    bookReadIcon.classList.add("card-icon");
 
-  authorIcon.style.width = "22px";
-  authorIcon.style.height = "22px";
-  numOfPagesIcon.style.width = "22px";
-  numOfPagesIcon.style.height = "22px";
-  bookReadIcon.style.width = "22px";
-  bookReadIcon.style.height = "22px";
+    authorIcon.style.width = "22px";
+    authorIcon.style.height = "22px";
+    numOfPagesIcon.style.width = "22px";
+    numOfPagesIcon.style.height = "22px";
+    bookReadIcon.style.width = "22px";
+    bookReadIcon.style.height = "22px";
 
-  author.appendChild(authorIcon);
-  numOfPages.appendChild(numOfPagesIcon);
-  bookRead.appendChild(bookReadIcon);
+    author.appendChild(authorIcon);
+    numOfPages.appendChild(numOfPagesIcon);
+    bookRead.appendChild(bookReadIcon);
 
-  // Appending children to the card
-  newCard.append(title);
-  newCard.append(author);
-  newCard.append(numOfPages);
-  newCard.append(bookRead);
+    // Appending children to the card
+    newCard.append(title);
+    newCard.append(author);
+    newCard.append(numOfPages);
+    newCard.append(bookRead);
 
-  // Setting textcontent
-  title.append(`${book.title}`);
-  author.append(`By ${book.author}`);
-  numOfPages.append(`${book.numOfPages} pages`);
-  bookRead.append(`${book.bookRead}`);
+    // Setting textcontent
+    title.append(`${book.title}`);
+    author.append(`By ${book.author}`);
+    numOfPages.append(`${book.numOfPages} pages`);
+    bookRead.append(`${book.bookRead}`);
 
-  // Styling children elements
-  title.style.display = "flex";
-  title.style.justifyContent = "center";
-  title.style.marginBottom = "15px";
+    // Styling children elements
+    title.style.display = "flex";
+    title.style.justifyContent = "center";
+    title.style.alignSelf = "center";
+    title.style.marginBottom = "15px";
 
-  author.style.display = "flex";
-  author.style.justifyContent = "center";
-  author.style.alignItems = "center";
-  author.style.gap = "10px";
-  author.style.border = "2px solid white";
-  author.style.padding = "7px";
-  author.style.borderRadius = "20px";
-  author.style.background = "white";
-  author.style.color = " hsl(40, 100%, 50%)";
+    author.style.display = "flex";
+    author.style.justifyContent = "center";
+    author.style.alignItems = "center";
+    author.style.gap = "10px";
+    author.style.border = "2px solid white";
+    author.style.padding = "7px";
+    author.style.borderRadius = "20px";
+    author.style.background = "white";
+    author.style.color = " hsl(40, 100%, 50%)";
 
-  numOfPages.style.display = "flex";
-  numOfPages.style.justifyContent = "center";
-  numOfPages.style.alignItems = "center";
-  numOfPages.style.gap = "10px";
-  numOfPages.style.border = "2px solid white";
-  numOfPages.style.padding = "7px";
-  numOfPages.style.borderRadius = "20px";
-  numOfPages.style.background = "white";
-  numOfPages.style.color = " hsl(40, 100%, 50%)";
+    numOfPages.style.display = "flex";
+    numOfPages.style.justifyContent = "center";
+    numOfPages.style.alignItems = "center";
+    numOfPages.style.gap = "10px";
+    numOfPages.style.border = "2px solid white";
+    numOfPages.style.padding = "7px";
+    numOfPages.style.borderRadius = "20px";
+    numOfPages.style.background = "white";
+    numOfPages.style.color = " hsl(40, 100%, 50%)";
 
-  bookRead.style.display = "flex";
-  bookRead.style.justifyContent = "center";
-  bookRead.style.alignItems = "center";
-  bookRead.style.gap = "10px";
-  bookRead.style.border = "2px solid white";
-  bookRead.style.padding = "7px";
-  bookRead.style.borderRadius = "20px";
-  bookRead.style.background = "white";
-  bookRead.style.color = " hsl(40, 100%, 50%)";
+    bookRead.style.display = "flex";
+    bookRead.style.justifyContent = "center";
+    bookRead.style.alignItems = "center";
+    bookRead.style.gap = "10px";
+    bookRead.style.border = "2px solid white";
+    bookRead.style.padding = "7px";
+    bookRead.style.borderRadius = "20px";
+    bookRead.style.background = "white";
+    bookRead.style.color = " hsl(40, 100%, 50%)";
 
-  // Appending card to cards
-  cards.appendChild(newCard);
-  console.log("document.querySelector(p)): ", document.querySelectorAll("p"));
+    // Appending card to cards
+    cards.appendChild(newCard);
+    console.log("document.querySelector(p)): ", document.querySelectorAll("p"));
+  }
+
+  booksToAdd = [];
 }
+
+addNewBook();
 
 const paragraphElements = document.querySelectorAll("p");
 
 console.log(cards);
+
+const form = document.querySelector(".submit-button");
+
+console.log("form: ", form);
+
+form.addEventListener("click", submitFormProcess);
+
+form.addEventListener("click", function (event) {
+  console.log("CLICK EVENT FIRED!");
+});
+
+function submitFormProcess(event) {
+  event.preventDefault();
+  const newTitle = document.querySelector("#title").value;
+  const newAuthor = document.querySelector("#author").value;
+  const newNumOfPages = document.querySelector("#numOfPages").value;
+
+  let newBookRead = true;
+  if (document.querySelector('input[name="bookRead"]:checked').value == "no") {
+    newBookRead = false;
+  }
+
+  addBookToLibrary(newTitle, newAuthor, newNumOfPages, newBookRead);
+  addNewBook();
+
+  console.log("newTitle: ", newTitle);
+  const formDialog = document.querySelector("dialog");
+  const actualForm = document.querySelector("form");
+  actualForm.reset();
+  formDialog.close();
+}
